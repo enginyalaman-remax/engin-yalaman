@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engin Yalaman - Bağlantılar</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100dvh;background:#121214;color:#fff;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center}
+    .afis{width:100%;max-width:480px;display:block;height:auto}
+    .panel{width:100%;max-width:480px;background:#1c1c1e;border-top:1px solid rgba(255,255,255,.12);border-radius:22px 22px 0 0;padding:16px 14px 22px;margin-top:-8px}
+    .top-row{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .divider{width:1px;height:30px;background:rgba(255,255,255,.15)}
+    .btn{flex:1;height:46px;border-radius:999px;text-decoration:none;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;cursor:pointer}
+    .btn-wa{background:#2e8b3c}
+    .btn-cm{background:transparent;border:1px solid rgba(255,255,255,.22)}
+    .socials{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:16px}
+    .soc{text-decoration:none;color:#d1d1d6;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;white-space:nowrap;background:none;border:none;cursor:pointer;font-family:inherit}
+    .icon-circle{width:44px;height:44px;border-radius:50%;background:#2c2c2e;display:flex;align-items:center;justify-content:center}
+    svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .overlay{position:fixed;inset:0;z-index:999;display:none;justify-content:center;background:#121214}
+    .overlay.acik{display:flex}
+    .box{position:relative;width:100%;max-width:480px;height:100dvh;background:linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.65)),url('arka-plan.jpg') center top/cover no-repeat;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px 18px;overflow-y:auto}
+    .baslik{text-align:center;font-size:20px;font-weight:700;margin-bottom:4px;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+    .kapat{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.5);color:#fff;font-size:24px;cursor:pointer}
+    .kart{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:999px;text-decoration:none;color:#fff;background:rgba(20,20,24,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);font-size:15px;font-weight:600}
+    .kart-sol{display:flex;align-items:center;gap:12px}
+    .shbd-rozet{background:#ffe600;color:#111;font-weight:800;font-size:13px;letter-spacing:-0.3px;padding:5px 10px;border-radius:999px;line-height:1}
+    .kart-alt{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.72);margin-top:2px}
+  </style>
+</head>
+<body>
+  <img src="arka-plan.jpg" alt="Engin Yalaman" class="afis">
+  <div class="panel">
+    <div class="top-row">
+      <a class="btn btn-wa" href="https://wa.me/905326759030" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp
+      </a>
+      <div class="divider"></div>
+      <button type="button" class="btn btn-cm" id="acHizmet">
+        <svg viewBox="0 0 24 24" style="color:#f5c542"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        Hizmet Talep Edin
+      </button>
+    </div>
+
+    <div class="socials">
+      <a class="soc" href="https://www.linkedin.com/in/enginyalaman" target="_blank" rel="noopener noreferrer">
+        <div class="icon-circle" style="color:#0a66c2">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+          </svg>
+        </div>
+        LinkedIn
+      </a>
+
+      <a class="soc" href="https://www.instagram.com/remax.engin/" target="_blank" rel="noopener noreferrer">
+        <div class="icon-circle" style="color:#e1306c">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+          </svg>
+        </div>
+        Instagram
+      </a>
+
+      <a class="soc" href="https://x.com/remax_engin" target="_blank" rel="noopener noreferrer">
+        <div class="icon-circle" style="color:#fff">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4l16 16M20 4L4 20"/>
+          </svg>
+        </div>
+        X (Twitter)
+      </a>
+
+      <a class="soc" href="https://www.facebook.com/engin.yalaman" target="_blank" rel="noopener noreferrer">
+        <div class="icon-circle" style="color:#1877f2">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </div>
+        Facebook
+      </a>
+
+      <button type="button" class="soc" id="acLink">
+        <div class="icon-circle" style="color:#fff">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        Linklerimiz
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay" id="mHizmet">
+    <div class="box">
+      <button type="button" class="kapat" data-k="mHizmet">×</button>
+      <div class="baslik">Hizmet Talep Edin</div>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://wa.me/905326759030?text=Merhaba%2C%20dairem%20var%20satmak%20istiyorum."><span>Dairem var satmak istiyorum</span><span>›</span></a>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://wa.me/905326759030?text=Merhaba%2C%20dairem%20var%20kiralamak%20istiyorum."><span>Dairem var kiralamak istiyorum</span><span>›</span></a>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://wa.me/905326759030?text=Merhaba%2C%20daire%20sat%C4%B1n%20almak%20istiyorum."><span>Daire satın almak istiyorum</span><span>›</span></a>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://wa.me/905326759030?text=Merhaba%2C%20daire%20kiralamak%20istiyorum."><span>Daire kiralamak istiyorum</span><span>›</span></a>
+    </div>
+  </div>
+
+  <div class="overlay" id="mLink">
+    <div class="box">
+      <button type="button" class="kapat" data-k="mLink">×</button>
+      <div class="baslik">Linklerimiz</div>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://shbd.io/s/FCe0BdFs">
+        <div class="kart-sol">
+          <span class="shbd-rozet">sahibinden</span>
+          <div>
+            <span>sahibinden</span>
+            <span class="kart-alt">shbd.io/s/FCe0BdFs</span>
+          </div>
+        </div>
+        <span>›</span>
+      </a>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/enginyalaman"><span>LinkedIn</span><span>›</span></a>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/remax.engin/"><span>Instagram</span><span>›</span></a>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://x.com/remax_engin"><span>X (Twitter)</span><span>›</span></a>
+      <a class="kart" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/engin.yalaman"><span>Facebook</span><span>›</span></a>
+    </div>
+  </div>
+
+  <script>
+    const mH=document.getElementById('mHizmet'),mL=document.getElementById('mLink');
+    const kapat=()=>[mH,mL].forEach(m=>m.classList.remove('acik'));
+    document.getElementById('acHizmet').onclick=()=>{kapat();mH.classList.add('acik');};
+    document.getElementById('acLink').onclick=()=>{kapat();mL.classList.add('acik');};
+    document.querySelectorAll('.kapat').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.k).classList.remove('acik'));
+    [mH,mL].forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('acik');});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat();});
+  </script>
+</body>
+</html>
